@@ -4,7 +4,6 @@ from nacl.encoding import HexEncoder
 from nacl.exceptions import BadSignatureError
 from nacl.signing import *
 
-#from ecdsa import BadSignatureError, SECP256k1, SigningKey, VerifyingKey
 from fastapi import APIRouter, Depends, Request, status
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import HTMLResponse, RedirectResponse

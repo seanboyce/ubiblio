@@ -37,12 +37,12 @@ async def upload_image(file: UploadFile, bookId: int, user: admin_user):
             async with aiofiles.open(filepath, 'wb') as f:
                 while chunk := await file.read(CHUNK_SIZE):
                     await f.write(chunk)
-                im = Image.open(filepath)
-                im.thumbnail((300, 300), resample=Image.BOX)
-                im.save(thumbpath, format='JPEG', quality=65)
-                newImage = schemas.bookImageBase(
-                    bookId=bookId, filename=dbpath)
-                crud.addImage(db, newImage)
+            im = Image.open(filepath)
+            im.thumbnail((300, 300), resample=Image.BOX)
+            im.save(thumbpath, format='JPEG', quality=65)
+            newImage = schemas.bookImageBase(
+                bookId=bookId, filename=dbpath)
+            crud.addImage(db, newImage)
         return RedirectResponse(url='/bookDetails/' + str(bookId), status_code=status.HTTP_303_SEE_OTHER)
         if not (extension == ".jpg") or (extension == "jpeg"):
             return "Not a valid jpg image"
